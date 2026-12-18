@@ -65,11 +65,11 @@
     "F07": {
       "name": "Organizer Dashboard",
       "wave": 5,
-      "status": "pending",
+      "status": "done",
       "spec": "docs/features/F07-dashboard/spec.md",
       "plan": "docs/features/F07-dashboard/plan.md",
       "contract": "docs/features/F07-dashboard/contract.md",
-      "latestEvaluation": null,
+      "latestEvaluation": "docs/features/F07-dashboard/evaluations/2026-12-18-eval-01.md",
       "pr": null
     }
   }
