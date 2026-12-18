@@ -10,6 +10,7 @@ import {
 import { registerAuthRoutes } from './modules/auth/routes.js';
 import { registerCancellationRoutes } from './modules/cancellation/routes.js';
 import { registerCheckinRoutes } from './modules/checkin/routes.js';
+import { registerDashboardExtension } from './modules/dashboard/extension.js';
 import { registerEventRoutes } from './modules/events/routes.js';
 import { registerPartnerApiRoutes } from './modules/partner-api/routes.js';
 import { registerTicketingRoutes } from './modules/ticketing/routes.js';
@@ -56,8 +57,7 @@ export async function buildApp(options: BuildAppOptions): Promise<{
   await registerPartnerApiRoutes(app, ctx);
   await registerCheckinRoutes(app, ctx);
   await registerCancellationRoutes(app, ctx);
-
-  // Wave 5 module registration hook (dashboard)
+  registerDashboardExtension(ctx);
 
   if (options.startWorker !== false) {
     const worker = startPaymentWorker(
