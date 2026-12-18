@@ -15,11 +15,11 @@
     "F02": {
       "name": "Events & Organizer Management",
       "wave": 2,
-      "status": "pending",
+      "status": "done",
       "spec": "docs/features/F02-events/spec.md",
       "plan": "docs/features/F02-events/plan.md",
       "contract": "docs/features/F02-events/contract.md",
-      "latestEvaluation": null,
+      "latestEvaluation": "docs/features/F02-events/evaluations/2026-12-18-eval-01.md",
       "pr": null
     },
     "F03": {
