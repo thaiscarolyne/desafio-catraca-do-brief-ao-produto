@@ -7,9 +7,8 @@ import {
   defaultSeatOccupancyReader,
   type AppContext
 } from './context.js';
-import { requireRole, getCurrentUser } from './modules/auth/middleware.js';
 import { registerAuthRoutes } from './modules/auth/routes.js';
-import { renderLayout } from './shared/html.js';
+import { registerEventRoutes } from './modules/events/routes.js';
 
 export interface BuildAppOptions {
   pool: pg.Pool;
@@ -46,47 +45,7 @@ export async function buildApp(options: BuildAppOptions): Promise<{
   });
 
   await registerAuthRoutes(app, ctx);
-
-  // Placeholder routes for F01 standalone verification; replaced by F02
-  if (!app.hasRoute({ method: 'GET', url: '/' })) {
-    app.get('/', async (request, reply) => {
-      const user = await getCurrentUser(request, ctx);
-      return reply.type('text/html; charset=utf-8').send(
-        renderLayout({
-          title: 'Vitrine',
-          user,
-          body: `
-            <div class="card">
-              <h1>Eventos na Catraca</h1>
-              <p class="muted">Nenhum evento publicado no momento.</p>
-            </div>
-          `
-        })
-      );
-    });
-  }
-
-  if (!app.hasRoute({ method: 'GET', url: '/organizer/events' })) {
-    app.get(
-      '/organizer/events',
-      { preHandler: requireRole(ctx, 'organizer') },
-      async (request, reply) => {
-        const user = await getCurrentUser(request, ctx);
-        return reply.type('text/html; charset=utf-8').send(
-          renderLayout({
-            title: 'Área do Organizador',
-            user,
-            body: `
-              <div class="card">
-                <h1>Área do Organizador</h1>
-                <p>Módulo de eventos será habilitado na próxima wave.</p>
-              </div>
-            `
-          })
-        );
-      }
-    );
-  }
+  await registerEventRoutes(app, ctx);
 
   return { app, ctx };
 }
