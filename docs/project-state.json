@@ -45,11 +45,11 @@
     "F05": {
       "name": "Check-in",
       "wave": 4,
-      "status": "pending",
+      "status": "done",
       "spec": "docs/features/F05-checkin/spec.md",
       "plan": "docs/features/F05-checkin/plan.md",
       "contract": "docs/features/F05-checkin/contract.md",
-      "latestEvaluation": null,
+      "latestEvaluation": "docs/features/F05-checkin/evaluations/2026-12-18-eval-01.md",
       "pr": null
     },
     "F06": {
