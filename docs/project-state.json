@@ -55,11 +55,11 @@
     "F06": {
       "name": "Event Cancellation",
       "wave": 4,
-      "status": "pending",
+      "status": "done",
       "spec": "docs/features/F06-cancellation/spec.md",
       "plan": "docs/features/F06-cancellation/plan.md",
       "contract": "docs/features/F06-cancellation/contract.md",
-      "latestEvaluation": null,
+      "latestEvaluation": "docs/features/F06-cancellation/evaluations/2026-12-18-eval-01.md",
       "pr": null
     },
     "F07": {
