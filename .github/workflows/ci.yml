@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Make scripts executable
+        run: chmod +x scripts/*.sh
+
+      - name: Start environment (clean clone)
+        run: ./scripts/up.sh
+
+      - name: Check seed idempotency
+        run: ./scripts/seed.sh
+
+      - name: Check health endpoint
+        run: curl -fsS http://localhost:3000/health
+
+      - name: Run project gates
+        run: ./scripts/gates.sh
+
+      - name: Tear down environment
+        if: always()
+        run: ./scripts/down.sh
+
+      - name: Confirm no containers remain
+        if: always()
+        run: |
+          if docker ps --filter "label=com.docker.compose.project=catraca" -q | grep -q .; then
+            echo "Containers still running!"
+            docker ps
+            exit 1
+          fi

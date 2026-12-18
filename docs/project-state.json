@@ -1,0 +1,76 @@
+{
+  "project": "catraca",
+  "updatedAt": "2026-12-18",
+  "features": {
+    "F01": {
+      "name": "Foundation, Auth & Accounts",
+      "wave": 1,
+      "status": "pending",
+      "spec": "docs/features/F01-auth/spec.md",
+      "plan": "docs/features/F01-auth/plan.md",
+      "contract": "docs/features/F01-auth/contract.md",
+      "latestEvaluation": null,
+      "pr": null
+    },
+    "F02": {
+      "name": "Events & Organizer Management",
+      "wave": 2,
+      "status": "pending",
+      "spec": "docs/features/F02-events/spec.md",
+      "plan": "docs/features/F02-events/plan.md",
+      "contract": "docs/features/F02-events/contract.md",
+      "latestEvaluation": null,
+      "pr": null
+    },
+    "F03": {
+      "name": "Ticketing, Concurrency & Async Gateway",
+      "wave": 3,
+      "status": "pending",
+      "spec": "docs/features/F03-ticketing/spec.md",
+      "plan": "docs/features/F03-ticketing/plan.md",
+      "contract": "docs/features/F03-ticketing/contract.md",
+      "latestEvaluation": null,
+      "pr": null
+    },
+    "F04": {
+      "name": "Partner API",
+      "wave": 4,
+      "status": "pending",
+      "spec": "docs/features/F04-partner-api/spec.md",
+      "plan": "docs/features/F04-partner-api/plan.md",
+      "contract": "docs/features/F04-partner-api/contract.md",
+      "latestEvaluation": null,
+      "pr": null
+    },
+    "F05": {
+      "name": "Check-in",
+      "wave": 4,
+      "status": "pending",
+      "spec": "docs/features/F05-checkin/spec.md",
+      "plan": "docs/features/F05-checkin/plan.md",
+      "contract": "docs/features/F05-checkin/contract.md",
+      "latestEvaluation": null,
+      "pr": null
+    },
+    "F06": {
+      "name": "Event Cancellation",
+      "wave": 4,
+      "status": "pending",
+      "spec": "docs/features/F06-cancellation/spec.md",
+      "plan": "docs/features/F06-cancellation/plan.md",
+      "contract": "docs/features/F06-cancellation/contract.md",
+      "latestEvaluation": null,
+      "pr": null
+    },
+    "F07": {
+      "name": "Organizer Dashboard",
+      "wave": 5,
+      "status": "pending",
+      "spec": "docs/features/F07-dashboard/spec.md",
+      "plan": "docs/features/F07-dashboard/plan.md",
+      "contract": "docs/features/F07-dashboard/contract.md",
+      "latestEvaluation": null,
+      "pr": null
+    }
+  }
+}

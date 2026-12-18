@@ -1,0 +1,45 @@
+name: catraca-gates
+
+services:
+  test-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: catraca_test
+      POSTGRES_PASSWORD: catraca_test
+      POSTGRES_DB: catraca_test
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca_test -d catraca_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  gates:
+    image: node:20-alpine
+    working_dir: /app
+    depends_on:
+      test-db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://catraca_test:catraca_test@test-db:5432/catraca_test
+      SESSION_SECRET: test-session-secret
+      PARTNER_API_KEY: test-partner-key
+      APP_TIMEZONE: America/Sao_Paulo
+      GATEWAY_MODE: simulated
+      GATEWAY_FAST_MIN_MS: "120"
+      GATEWAY_FAST_MAX_MS: "220"
+      GATEWAY_SLOW_MIN_MS: "900"
+      GATEWAY_SLOW_MAX_MS: "1300"
+    volumes:
+      - .:/app
+      - gates_node_modules:/app/node_modules
+    command: >
+      sh -c "
+        if [ -f package-lock.json ]; then npm ci; else npm install; fi &&
+        npm run typecheck &&
+        npm run build &&
+        npm test
+      "
+
+volumes:
+  gates_node_modules:
