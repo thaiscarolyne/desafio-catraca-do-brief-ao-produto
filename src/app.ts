@@ -9,11 +9,14 @@ import {
 } from './context.js';
 import { registerAuthRoutes } from './modules/auth/routes.js';
 import { registerEventRoutes } from './modules/events/routes.js';
+import { registerTicketingRoutes } from './modules/ticketing/routes.js';
+import { startPaymentWorker } from './modules/ticketing/worker.js';
 
 export interface BuildAppOptions {
   pool: pg.Pool;
   config: AppConfig;
   logger?: boolean;
+  startWorker?: boolean;
 }
 
 export async function buildApp(options: BuildAppOptions): Promise<{
@@ -46,6 +49,20 @@ export async function buildApp(options: BuildAppOptions): Promise<{
 
   await registerAuthRoutes(app, ctx);
   await registerEventRoutes(app, ctx);
+  await registerTicketingRoutes(app, ctx);
+
+  // Wave 4 module registration hooks (partner-api, checkin, cancellation)
+  // Wave 5 module registration hook (dashboard)
+
+  if (options.startWorker !== false) {
+    const worker = startPaymentWorker(
+      ctx.pool,
+      ctx.config.gateway.workerPollMs
+    );
+    app.addHook('onClose', async () => {
+      await worker.stop();
+    });
+  }
 
   return { app, ctx };
 }

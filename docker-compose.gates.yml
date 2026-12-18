@@ -30,6 +30,7 @@ services:
       GATEWAY_FAST_MAX_MS: "220"
       GATEWAY_SLOW_MIN_MS: "900"
       GATEWAY_SLOW_MAX_MS: "1300"
+      GATEWAY_WORKER_POLL_MS: "50"
     volumes:
       - .:/app
       - gates_node_modules:/app/node_modules
