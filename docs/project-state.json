@@ -5,11 +5,11 @@
     "F01": {
       "name": "Foundation, Auth & Accounts",
       "wave": 1,
-      "status": "pending",
+      "status": "done",
       "spec": "docs/features/F01-auth/spec.md",
       "plan": "docs/features/F01-auth/plan.md",
       "contract": "docs/features/F01-auth/contract.md",
-      "latestEvaluation": null,
+      "latestEvaluation": "docs/features/F01-auth/evaluations/2026-12-18-eval-01.md",
       "pr": null
     },
     "F02": {
