@@ -8,6 +8,7 @@ import {
   type AppContext
 } from './context.js';
 import { registerAuthRoutes } from './modules/auth/routes.js';
+import { registerCheckinRoutes } from './modules/checkin/routes.js';
 import { registerEventRoutes } from './modules/events/routes.js';
 import { registerTicketingRoutes } from './modules/ticketing/routes.js';
 import { startPaymentWorker } from './modules/ticketing/worker.js';
@@ -50,8 +51,9 @@ export async function buildApp(options: BuildAppOptions): Promise<{
   await registerAuthRoutes(app, ctx);
   await registerEventRoutes(app, ctx);
   await registerTicketingRoutes(app, ctx);
+  await registerCheckinRoutes(app, ctx);
 
-  // Wave 4 module registration hooks (partner-api, checkin, cancellation)
+  // Wave 4 module registration hooks (partner-api, cancellation)
   // Wave 5 module registration hook (dashboard)
 
   if (options.startWorker !== false) {
