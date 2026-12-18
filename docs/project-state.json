@@ -35,11 +35,11 @@
     "F04": {
       "name": "Partner API",
       "wave": 4,
-      "status": "pending",
+      "status": "done",
       "spec": "docs/features/F04-partner-api/spec.md",
       "plan": "docs/features/F04-partner-api/plan.md",
       "contract": "docs/features/F04-partner-api/contract.md",
-      "latestEvaluation": null,
+      "latestEvaluation": "docs/features/F04-partner-api/evaluations/2026-12-18-eval-01.md",
       "pr": null
     },
     "F05": {
