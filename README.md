@@ -58,7 +58,8 @@ MVP de venda e gestão de ingressos para eventos pequenos, construído em modo a
   - F07 — Organizer Dashboard: [docs/features/F07-dashboard/](docs/features/F07-dashboard/)
 
 ### PRs da wave paralela (Wave 4)
-*(Será atualizado com os links dos PRs assim que a Wave 4 for integrada na `main`.)*
+
+As features da Wave 4 foram implementadas em worktrees/branches paralelas (`feat/f04-partner-api`, `feat/f05-checkin`, `feat/f06-cancellation`), avaliadas de forma independente (relatórios em `docs/features/*/evaluations/`) e integradas na `main` via merge commits `--no-ff`; a F07 (`feat/f07-dashboard`) seguiu o mesmo fluxo na Wave 5. Os PRs remotos não foram abertos neste ambiente porque o envio ao GitHub não estava disponível; `pr` permanece `null` em `docs/project-state.json`.
 
 ## Decisões
 
