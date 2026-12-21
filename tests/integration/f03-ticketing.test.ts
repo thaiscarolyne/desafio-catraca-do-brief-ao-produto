@@ -309,13 +309,22 @@ describe('F03 ticketing & async gateway integration', () => {
 
     await processDuePaymentJobs(server.pool);
 
+    // The background worker (50ms poll in gates) may own the job via SKIP LOCKED,
+    // so wait for whichever processor marks it done instead of asserting synchronously.
+    const deadline = Date.now() + 3000;
+    let processedAt: Date | null = null;
+    while (Date.now() < deadline) {
+      const job = await server.pool.query<{ processed_at: Date | null }>(
+        `SELECT processed_at FROM payment_jobs WHERE ticket_id = $1`,
+        [buy.ticket.ticketId]
+      );
+      processedAt = job.rows[0]?.processed_at ?? null;
+      if (processedAt) break;
+      await new Promise((r) => setTimeout(r, 40));
+    }
+    expect(processedAt).not.toBeNull();
+
     const after = await getTicketById(server.pool, buy.ticket.ticketId);
     expect(after?.status).toBe('cancelled');
-
-    const job = await server.pool.query<{ processed_at: Date | null }>(
-      `SELECT processed_at FROM payment_jobs WHERE ticket_id = $1`,
-      [buy.ticket.ticketId]
-    );
-    expect(job.rows[0]?.processed_at).not.toBeNull();
   });
 });
