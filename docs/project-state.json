@@ -25,12 +25,12 @@
     "F03": {
       "name": "Ticketing, Concurrency & Async Gateway",
       "wave": 3,
-      "status": "pending",
+      "status": "done",
       "spec": "docs/features/F03-ticketing/spec.md",
       "plan": "docs/features/F03-ticketing/plan.md",
       "contract": "docs/features/F03-ticketing/contract.md",
-      "latestEvaluation": null,
-      "pr": null
+      "latestEvaluation": "docs/features/F03-ticketing/evaluations/2026-12-18-eval-01.md",
+      "pr": "https://github.com/thaiscarolyne/desafio-catraca-do-brief-ao-produto/pull/3"
     },
     "F04": {
       "name": "Partner API",
