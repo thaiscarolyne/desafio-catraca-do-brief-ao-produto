@@ -57,8 +57,23 @@ MVP de venda e gestão de ingressos para eventos pequenos, construído em modo a
   - F06 — Event Cancellation: [docs/features/F06-cancellation/](docs/features/F06-cancellation/)
   - F07 — Organizer Dashboard: [docs/features/F07-dashboard/](docs/features/F07-dashboard/)
 
-### PRs da wave paralela (Wave 4)
-*(Será atualizado com os links dos PRs assim que a Wave 4 for integrada na `main`.)*
+### PRs (Waves 1–5)
+
+Todas as features foram implementadas em branches e integradas na `main` via Pull Requests com avaliação independente aprovada (`APPROVED`):
+
+| Feature | Branch | PR | Avaliação independente |
+|---|---|---|---|
+| F01 — Foundation, Auth & Accounts | `feat/f01-auth` | [#1](https://github.com/thaiscarolyne/desafio-catraca-do-brief-ao-produto/pull/1) | [eval-01](docs/features/F01-auth/evaluations/2026-12-18-eval-01.md) |
+| F02 — Events & Organizer Management | `feat/f02-events` | [#2](https://github.com/thaiscarolyne/desafio-catraca-do-brief-ao-produto/pull/2) | [eval-01](docs/features/F02-events/evaluations/2026-12-18-eval-01.md) |
+| F03 — Ticketing, Concurrency & Async Gateway | `feat/f03-ticketing` | [#3](https://github.com/thaiscarolyne/desafio-catraca-do-brief-ao-produto/pull/3) | [eval-01](docs/features/F03-ticketing/evaluations/2026-12-18-eval-01.md) |
+| F04 — Partner API | `feat/f04-partner-api` | [#4](https://github.com/thaiscarolyne/desafio-catraca-do-brief-ao-produto/pull/4) | [eval-01](docs/features/F04-partner-api/evaluations/2026-12-18-eval-01.md) |
+| F05 — Check-in | `feat/f05-checkin` | [#5](https://github.com/thaiscarolyne/desafio-catraca-do-brief-ao-produto/pull/5) | [eval-01](docs/features/F05-checkin/evaluations/2026-12-18-eval-01.md) |
+| F06 — Event Cancellation | `feat/f06-cancellation` | [#6](https://github.com/thaiscarolyne/desafio-catraca-do-brief-ao-produto/pull/6) | [eval-01](docs/features/F06-cancellation/evaluations/2026-12-18-eval-01.md) |
+| F07 — Organizer Dashboard | `feat/f07-dashboard` | [#7](https://github.com/thaiscarolyne/desafio-catraca-do-brief-ao-produto/pull/7) | [eval-01](docs/features/F07-dashboard/evaluations/2026-12-18-eval-01.md) |
+
+As features da Wave 4 (`feat/f04-partner-api`, `feat/f05-checkin`, `feat/f06-cancellation`) foram desenvolvidas em branches paralelas e integradas por PRs independentes; a F07 (`feat/f07-dashboard`) seguiu o mesmo fluxo na Wave 5.
+
+> Os relatórios de avaliação citam os commits originais avaliados em 2026-12-18. Após a reorganização do histórico para refletir a integração via PRs, esses commits permanecem acessíveis na tag `archive/pre-pr-history`; o conteúdo de código e dos relatórios não foi alterado.
 
 ## Decisões
 
