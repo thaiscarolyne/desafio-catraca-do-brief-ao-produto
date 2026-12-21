@@ -35,12 +35,12 @@
     "F04": {
       "name": "Partner API",
       "wave": 4,
-      "status": "pending",
+      "status": "done",
       "spec": "docs/features/F04-partner-api/spec.md",
       "plan": "docs/features/F04-partner-api/plan.md",
       "contract": "docs/features/F04-partner-api/contract.md",
-      "latestEvaluation": null,
-      "pr": null
+      "latestEvaluation": "docs/features/F04-partner-api/evaluations/2026-12-18-eval-01.md",
+      "pr": "https://github.com/thaiscarolyne/desafio-catraca-do-brief-ao-produto/pull/4"
     },
     "F05": {
       "name": "Check-in",
